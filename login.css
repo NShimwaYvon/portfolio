@@ -1,0 +1,123 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #021131;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.header{
+    background-color:#152753;
+    
+}
+.nav{
+    display: flex;
+    align-items:center;
+    width:100%;
+    height:80px;
+    gap:100px;
+}
+
+.links{
+    display: flex;
+    align-items:center;
+    list-style:none;
+    margin-left:200px;
+    padding:0;
+    gap:80px;
+    flex:1;   
+
+}
+.links a{
+    color:white;
+    text-decoration:none;
+}
+
+.links a:hover{
+    color:#3B82F6;
+    text-decoration:underline;
+    
+}
+.button{
+    display: inline-flex;
+    align-items:center;
+    justify-content:center;
+    background-color:#274284;
+    color:white;
+    text-decoration:none;
+    border:1px solid;
+    width:150px;
+    height:50px;
+    border-radius:10px;
+    font-size:16px;
+    margin-right:120px;
+}
+.button:hover{
+    background-color:#3B82F6;
+}
+.container{
+    background-color: #152753;
+    width:400px;
+    padding:35px;
+    margin: 35px;
+    border-radius:10px;
+}
+.container h1{
+    text-align: center;
+    margin-bottom:15px;
+}
+.container p{
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.container-form{
+    display: flex;
+    flex-direction: column;
+    font-size: smaller;
+}
+.container-form p{
+    text-align:center;
+    margin-bottom: 10px;
+}
+.container-form label{
+    margin-bottom: 10px;
+}
+.container-form input{
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid white;
+    border-radius: 5px;
+    background-color: #021131;
+    color: white;
+
+}
+.container-form button{
+    padding:10px;
+    background-color: rgb(78, 186, 212);
+    color:#021131;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor:pointer;
+    margin-top:0;
+}
+.container-form button:hover{
+      background-color: #3B82F6;
+}
+.container-para{
+    text-align: center;
+    margin-top: 20px;   
+}
+#message{
+    color: red;
+}
+.container p a{
+    color: rgb(102, 123, 240)
+}

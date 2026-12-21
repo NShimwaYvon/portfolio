@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbarright">
+            <img class="topicon" src="./images/search001.png" alt="search">
+            <img class="topicon" src="./images/ring001.png" alt="notifications">
+            <img class="topicon" src="./images/users001.png" alt="users">
+            <button id="logout">Logout</button>
+        </div>
+    </header>
+
+    <main class="contentD">
+        <div class="divdleft">
+            <h1 class="menuTitle">Menu</h1>
+            <div class="menuItem active">
+                <img class="menuImg" src="./images/dashboard active001.png" alt="">
+                <span>Dashboard</span>
+            </div>
+            <div class="menuItem">
+                <img class="menuImg" src="./images/blog post002.png" alt="">
+                <span>Blog Posts</span>
+            </div>
+            <div class="menuItem">
+                <img class="menuImg" src="./images/categories001.png" alt="">
+                <span>Categories</span>
+            </div>
+            <div class="menuItem">
+                <img class="menuImg" src="./images/analytics001.png" alt="">
+                <span>Analytics</span>
+            </div>
+            <div class="menuItem">
+                <img class="menuImg" src="./images/setting001.png" alt="">
+                <span>Settings</span>
+            </div>
+        </div>
+
+        <div class="divdright">
+            <div class="divdhead">
+                <h1 class="td1">Blog Management Dashboard</h1>
+                <p class="dashp">Manage your blog posts categories and analytics</p>
+                <p id="useragain"></p>
+            </div>
+
+            <div class="divd2">
+                <div class="divd21">
+                    <div class="cardtop">
+                        <img class="cardicon" src="./images/total document001.png" alt="">
+                    </div>
+                    <h3>Total</h3>
+                    <p class="catnum" id="totalpost">56</p>
+                    <span class="catsub">All Post</span>
+                </div>
+                <div class="divd21">
+                    <div class="cardtop">
+                        <img class="cardicon" src="./images/published checkmark002.png" alt="">
+                    </div>
+                    <h3>Published</h3>
+                    <p class="catnum" id="publishedpost">32</p>
+                    <span class="catsub">Live Now</span>
+                </div>
+                <div class="divd21">
+                    <div class="cardtop">
+                        <img class="cardicon" src="./images/draft pencil002.png" alt="">
+                    </div>
+                    <h3>Drafts</h3>
+                    <p class="catnum" id="draftpost">24</p>
+                    <span class="catsub">Not Published</span>
+                </div>
+            </div>
+
+            <div class="divd3">
+                <div class="divd31">
+                    <h2>Blog Posts</h2>
+                    <button class="newpostbtn" id="newpostbtn" type="button">+New Post</button>
+                </div>
+                <div class="postform" id="postform">
+                    <h2>creat new post</h2>
+                    <form id="postform1">
+                        <label for="posttitle">post title</label>
+                        <input type="text" id="posttitle" required>
+                        <label for="postcat">category</label>
+                        <select id="postcat" required>
+                            <option value="">select category</option>
+                            <option value="programming">programming</option>
+                            <option value="technology">technology</option>
+                            <option value="tutorial">tutorial</option>
+                            <option value="engineering">engineering</option>
+                        </select>
+                        <label for="postcont">post content</label>
+                        <textarea id="postcont" rows="5" required></textarea>
+                        <label for="poststatus">status</label>
+                        <select id="poststatus" required>
+                            <option value="draft">draft</option>
+                            <option value="published">published</option>
+                        </select>
+                        <label for="postimage">image (optional)</label>
+                        <input type="file" id="postimage" accept="image/*">
+                        <button type="submit">save post</button>
+                        <button type="button" id="concelpost">cancel</button>
+                    </form>
+                </div>
+                <div class="divd32">
+                    <table class="tableD">
+                        <thead>
+                            <tr class="trhead">
+                                <th>Titles</th>
+                                <th>Categories</th>
+                                <th>Status</th>
+                                <th>Dates</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postcontainer"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="dashboard.js"></script>
+</body>
+</html>
