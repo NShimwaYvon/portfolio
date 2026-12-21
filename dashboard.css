@@ -1,3 +1,44 @@
+.newpostbtn{
+    border:none;
+    background-color:#274284;
+    color:white;
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.editbtn{
+    background-color:#1e3a8a;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.deletebtn{
+    background-color:#7f1d1d;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.postform{
+    background-color:#0a1e45;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+#postform1 input, #postform1 select, #postform1 textarea{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+    border-radius:5px;
+    border:1px solid #3B82F6;
+    background-color:#02091a;
+    color:white;
+}
 *{
     box-sizing: border-box;
 }
@@ -24,6 +65,21 @@ body{
 .topicon{
     width:25px;
     height:25px;
+}
+#logout{
+    align-items:center;
+    justify-content:center;
+    background-color:#274284;
+    color:white;
+    text-decoration:none;
+    border:1px solid;
+    width:100px;
+    height:50px;
+    border-radius:10px;
+    font-size:16px;
+}
+#logout:hover{
+    background-color:#3B82F6;
 }
 
 .contentD{
@@ -116,6 +172,7 @@ body{
     margin:0;
 }
 .newpostbtn{
+    border:none
     background-color:#274284;
     color:white;
     text-decoration:none;
@@ -134,13 +191,13 @@ body{
 .tableD th{
     text-align:left;
     padding:12px;
-    font-size:14px;
+    font-size:15px;
     color:#cbd5e1;
     border-bottom:1px solid #152753;
 }
 .tableD td{
     padding:12px;
-    font-size:16px;
+    font-size:15px;
     border-bottom:1px solid #152753;
 }
 .titlecell{

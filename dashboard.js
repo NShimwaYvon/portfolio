@@ -1,0 +1,166 @@
+const API_BASE = "https://portfolio-backend-zmka.onrender.com/api";
+const token = localStorage.getItem("token");
+const loggedInUser = JSON.parse(
+  localStorage.getItem("loggedInUser") || sessionStorage.getItem("loggedInUser") || "null"
+);
+
+if (!token && !loggedInUser) {
+  window.location.href = "login.html";
+}
+
+const userWelcome = document.getElementById("useragain");
+if (loggedInUser && userWelcome) {
+  userWelcome.textContent = `welcome, ${loggedInUser.name}`;
+}
+
+const logoutBtn = document.getElementById("logout");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", function() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("loggedInUser");
+    sessionStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  });
+}
+
+let posts = [];
+
+const postsContainer = document.getElementById("postcontainer");
+const newPostBtn = document.getElementById("newpostbtn");
+const postform = document.getElementById("postform");
+const concelpost = document.getElementById("concelpost");
+const postForm1 = document.getElementById("postform1");
+let editpostid = null;
+
+function getHeaders() {
+  return { Authorization: `Bearer ${token}` };
+}
+
+function updates() {
+  const total = posts.length;
+  const published = posts.filter(function(p) { return p.status === "published"; }).length;
+  const drafts = posts.filter(function(p) { return p.status === "draft"; }).length;
+  document.getElementById("totalpost").textContent = total;
+  document.getElementById("publishedpost").textContent = published;
+  document.getElementById("draftpost").textContent = drafts;
+}
+
+function displayposts() {
+  postsContainer.innerHTML = "";
+  posts.forEach(function(post) {
+    const row = document.createElement("tr");
+    const date = post.created_at ? new Date(post.created_at).toISOString().split("T")[0] : "";
+    row.innerHTML = `
+      <td>${post.title}</td>
+      <td>${post.category || "-"}</td>
+      <td>${post.status || "draft"}</td>
+      <td>${date}</td>
+      <td>
+        <button class="editbtn" data-id="${post.id}">Edit</button>
+        <button class="deletebtn" data-id="${post.id}">Delete</button>
+      </td>
+    `;
+    postsContainer.appendChild(row);
+
+    row.querySelector(".deletebtn").addEventListener("click", async function() {
+      if (!confirm("Delete this post?")) return;
+      const res = await fetch(`${API_BASE}/blogs/${post.id}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+      });
+      if (res.ok) {
+        posts = posts.filter(function(p) { return p.id !== post.id; });
+        updates();
+        displayposts();
+      } else {
+        alert("Delete failed");
+      }
+    });
+
+    row.querySelector(".editbtn").addEventListener("click", function() {
+      document.getElementById("posttitle").value = post.title;
+      document.getElementById("postcat").value = post.category || "";
+      document.getElementById("postcont").value = post.description || "";
+      document.getElementById("poststatus").value = post.status || "draft";
+      editpostid = post.id;
+      postform.style.display = "";
+    });
+  });
+}
+
+async function loadPosts() {
+  try {
+    const res = await fetch(`${API_BASE}/blogs/mine`, { headers: getHeaders() });
+    const response = await res.json();
+    if (!res.ok) {
+      console.log(response);
+      posts = [];
+    } else {
+      posts = response.data || [];
+    }
+  } catch (err) {
+    console.log(err);
+    posts = [];
+  }
+  updates();
+  displayposts();
+}
+
+loadPosts();
+if (postform) postform.style.display = "none";
+
+if (newPostBtn) {
+  newPostBtn.addEventListener("click", function() {
+    editpostid = null;
+    postForm1.reset();
+    postform.style.display = "";
+  });
+}
+
+if (concelpost) {
+  concelpost.addEventListener("click", function() {
+    postform.style.display = "none";
+    postForm1.reset();
+    editpostid = null;
+  });
+}
+
+if (postForm1) {
+  postForm1.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const title = document.getElementById("posttitle").value.trim();
+    const category = document.getElementById("postcat").value;
+    const content = document.getElementById("postcont").value.trim();
+    const status = document.getElementById("poststatus").value;
+
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("description", content);
+    formData.append("category", category);
+    formData.append("status", status);
+    const imageInput = document.getElementById("postimage");
+    if (imageInput && imageInput.files && imageInput.files[0]) {
+      formData.append("image", imageInput.files[0]);
+    }
+
+    const isEditing = editpostid !== null;
+    const url = isEditing ? `${API_BASE}/blogs/${editpostid}` : `${API_BASE}/blogs`;
+    const method = isEditing ? "PUT" : "POST";
+
+    const res = await fetch(url, {
+      method: method,
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+    const response = await res.json();
+    if (!res.ok) {
+      alert(response.message || "Save failed");
+      return;
+    }
+    postForm1.reset();
+    postform.style.display = "none";
+    editpostid = null;
+    alert(isEditing ? "Post updated successfully" : "Post saved successfully");
+    loadPosts();
+  });
+}
