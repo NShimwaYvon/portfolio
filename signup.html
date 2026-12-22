@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <title>signup</title>
-        <link rel="stylesheet" href="signup.css">
-    </head>
-    <body>
-        <header class="header">
-        <nav class="nav">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <header class="header">
+    <nav class="nav">
         <ul class="links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -16,27 +17,45 @@
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-        <a href="login.html" class="button">click here to log in</a>
-       </nav>
-       </header>
-       <main class="container">
-            <h1>creat acount</h1>
-            <p>join today</p>
-            <form class="container-form">
-                <label for="name">full name</label>
-                <input type="text" id="name" placeholder="enter your name here">
-                <label for="email">email address</label>
-                <input type="email" id="email" placeholder="enter your email  here" >
-                <label for="password">password</label>
-                <input type="password" id="password" placeholder="creat password" >
-                <p id="message"></p>
-                <button>sign up</button>
-                
-
+        <a href="signup.html" class="button">get in touch</a>
+    </nav>
+    </header>
+    <main class="content">
+        <div class="container-form">
+            <div class="div1">
+                <h1 class="h1title">Create your account</h1>
+                <p class="subp">Join Our Community And Start Your Journey.</p>
+            </div>
+            <form action="" id="signupform">
+                <div class="div2">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                    <span id="nameerror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <span id="emailerror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <span id="passworderror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password">
+                    <span id="confirmerror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <button type="submit" class="btnsubmit">Create Account</button>
+                </div>
+                <div class="div2">
+                    <p>Already have an account? <a href="login.html">Log In</a></p>
+                </div>
             </form>
-            <p>already have an account?<a href="login.html">  login</a></p>
-
-        </main>
-        <script src="authent.js"></script>
-    </body>
+        </div>
+    </main>
+    <script src="signup.js"></script>
+</body>
 </html>

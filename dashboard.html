@@ -54,7 +54,7 @@
                         <img class="cardicon" src="./images/total document001.png" alt="">
                     </div>
                     <h3>Total</h3>
-                    <p class="catnum" id="totalpost">56</p>
+                    <p class="catnum" id="totalpost">0</p>
                     <span class="catsub">All Post</span>
                 </div>
                 <div class="divd21">
@@ -62,7 +62,7 @@
                         <img class="cardicon" src="./images/published checkmark002.png" alt="">
                     </div>
                     <h3>Published</h3>
-                    <p class="catnum" id="publishedpost">32</p>
+                    <p class="catnum" id="publishedpost">0</p>
                     <span class="catsub">Live Now</span>
                 </div>
                 <div class="divd21">
@@ -70,7 +70,7 @@
                         <img class="cardicon" src="./images/draft pencil002.png" alt="">
                     </div>
                     <h3>Drafts</h3>
-                    <p class="catnum" id="draftpost">24</p>
+                    <p class="catnum" id="draftpost">0</p>
                     <span class="catsub">Not Published</span>
                 </div>
             </div>
@@ -100,6 +100,12 @@
                             <option value="draft">draft</option>
                             <option value="published">published</option>
                         </select>
+                        <div id="currentImageWrap" style="display:none; margin-bottom:10px;">
+                            <p style="font-size:13px; opacity:0.8;">Current image:</p>
+                            <img id="currentImagePreview" src="" alt="Current image" style="width:100%; max-width:300px; height:160px; object-fit:cover; border-radius:8px; display:none;">
+                        </div>
+                        <img id="imagePreview" src="" alt="New image preview" style="width:100%; max-width:300px; height:160px; object-fit:cover; border-radius:8px; display:none; margin-bottom:10px;">
+                        <p style="font-size:12px; opacity:0.7;">If you choose a new image, it will replace the current one.</p>
                         <label for="postimage">image (optional)</label>
                         <input type="file" id="postimage" accept="image/*">
                         <button type="submit">save post</button>

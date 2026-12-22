@@ -1,7 +1,7 @@
 const signupform = document.querySelector(".container-form");
 const message = document.getElementById("message");
 
-const API_BASE = "https://portfolio-backend-zmka.onrender.com/api";
+const API_BASE = "http://localhost:3000/api";
 
 signupform.addEventListener("submit", async function(event){
     event.preventDefault();

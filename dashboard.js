@@ -1,10 +1,10 @@
-const API_BASE = "https://portfolio-backend-zmka.onrender.com/api";
+const API_BASE = "http://localhost:3000/api";
 const token = localStorage.getItem("token");
 const loggedInUser = JSON.parse(
   localStorage.getItem("loggedInUser") || sessionStorage.getItem("loggedInUser") || "null"
 );
 
-if (!token && !loggedInUser) {
+if (!token || !loggedInUser) {
   window.location.href = "login.html";
 }
 
@@ -30,10 +30,49 @@ const newPostBtn = document.getElementById("newpostbtn");
 const postform = document.getElementById("postform");
 const concelpost = document.getElementById("concelpost");
 const postForm1 = document.getElementById("postform1");
+const imageInput = document.getElementById("postimage");
+const currentImagePreview = document.getElementById("currentImagePreview");
+const newImagePreview = document.getElementById("imagePreview");
+const currentImageWrap = document.getElementById("currentImageWrap");
 let editpostid = null;
 
 function getHeaders() {
   return { Authorization: `Bearer ${token}` };
+}
+
+function getPostAuthorId(post) {
+  if (post.author_id) return String(post.author_id);
+  if (post.user_id) return String(post.user_id);
+  if (post.author && post.author.id) return String(post.author.id);
+  if (post.author && post.author._id) return String(post.author._id);
+  return null;
+}
+
+function isMyPost(post) {
+  if (!loggedInUser) return false;
+  const authorId = getPostAuthorId(post);
+  if (!authorId) return true;
+  const myId = String(loggedInUser.id || loggedInUser._id || loggedInUser.user_id || "");
+  return authorId === myId;
+}
+
+function showCurrentImage(url) {
+  if (currentImagePreview) {
+    if (url) {
+      currentImagePreview.src = url;
+      currentImagePreview.style.display = "block";
+    } else {
+      currentImagePreview.src = "";
+      currentImagePreview.style.display = "none";
+    }
+  }
+  if (currentImageWrap) {
+    currentImageWrap.style.display = url ? "block" : "none";
+  }
+  if (newImagePreview) {
+    newImagePreview.src = "";
+    newImagePreview.style.display = "none";
+  }
 }
 
 function updates() {
@@ -47,6 +86,10 @@ function updates() {
 
 function displayposts() {
   postsContainer.innerHTML = "";
+  if (posts.length === 0) {
+    postsContainer.innerHTML = `<tr><td colspan="5" style="text-align:center;">No posts yet. Click New Post to create one.</td></tr>`;
+    return;
+  }
   posts.forEach(function(post) {
     const row = document.createElement("tr");
     const date = post.created_at ? new Date(post.created_at).toISOString().split("T")[0] : "";
@@ -73,16 +116,22 @@ function displayposts() {
         updates();
         displayposts();
       } else {
-        alert("Delete failed");
+        alert("Delete failed - you can only delete your own post");
       }
     });
 
     row.querySelector(".editbtn").addEventListener("click", function() {
+      if (!isMyPost(post)) {
+        alert("You can only edit your own post");
+        return;
+      }
       document.getElementById("posttitle").value = post.title;
       document.getElementById("postcat").value = post.category || "";
       document.getElementById("postcont").value = post.description || "";
       document.getElementById("poststatus").value = post.status || "draft";
       editpostid = post.id;
+      showCurrentImage(post.image_url || post.image || "");
+      if (imageInput) imageInput.value = "";
       postform.style.display = "";
     });
   });
@@ -96,7 +145,8 @@ async function loadPosts() {
       console.log(response);
       posts = [];
     } else {
-      posts = response.data || [];
+      const all = response.data || [];
+      posts = all.filter(isMyPost);
     }
   } catch (err) {
     console.log(err);
@@ -106,6 +156,25 @@ async function loadPosts() {
   displayposts();
 }
 
+if (imageInput) {
+  imageInput.addEventListener("change", function() {
+    const file = imageInput.files && imageInput.files[0];
+    if (!file) {
+      if (newImagePreview) newImagePreview.style.display = "none";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      if (newImagePreview) {
+        newImagePreview.src = e.target.result;
+        newImagePreview.style.display = "block";
+      }
+      if (currentImagePreview) currentImagePreview.style.opacity = "0.4";
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 loadPosts();
 if (postform) postform.style.display = "none";
 
@@ -113,6 +182,7 @@ if (newPostBtn) {
   newPostBtn.addEventListener("click", function() {
     editpostid = null;
     postForm1.reset();
+    showCurrentImage("");
     postform.style.display = "";
   });
 }
@@ -122,6 +192,7 @@ if (concelpost) {
     postform.style.display = "none";
     postForm1.reset();
     editpostid = null;
+    showCurrentImage("");
   });
 }
 
@@ -138,7 +209,6 @@ if (postForm1) {
     formData.append("description", content);
     formData.append("category", category);
     formData.append("status", status);
-    const imageInput = document.getElementById("postimage");
     if (imageInput && imageInput.files && imageInput.files[0]) {
       formData.append("image", imageInput.files[0]);
     }
@@ -160,6 +230,7 @@ if (postForm1) {
     postForm1.reset();
     postform.style.display = "none";
     editpostid = null;
+    showCurrentImage("");
     alert(isEditing ? "Post updated successfully" : "Post saved successfully");
     loadPosts();
   });

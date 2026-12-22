@@ -1,4 +1,4 @@
-const API_BASE = "https://portfolio-backend-zmka.onrender.com/api";
+const API_BASE = "http://localhost:3000/api";
 const blogposts = document.getElementById("blogposts");
 const searchInput = document.getElementById("searchInput");
 const message = document.getElementById("blogmessage");

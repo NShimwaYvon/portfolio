@@ -1,7 +1,18 @@
-const loginForm = document.querySelector(".container-form");
+const loginForm = document.getElementById("loginform");
 const message = document.getElementById("message");
+const emailError = document.getElementById("emailerror");
+const passwordError = document.getElementById("passworderror");
 
-const API_BASE = "https://portfolio-backend-zmka.onrender.com/api";
+const API_BASE = "http://localhost:3000/api";
+
+function showMessage(text) {
+    if (message) {
+        message.textContent = text;
+    }
+    if (emailError) {
+        emailError.textContent = text;
+    }
+}
 
 if (loginForm) {
     loginForm.addEventListener("submit", async function(event) {
@@ -10,12 +21,15 @@ if (loginForm) {
         const email = document.getElementById("email").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
 
+        if (emailError) emailError.textContent = "";
+        if (passwordError) passwordError.textContent = "";
+
         if (!email || !password) {
-            message.textContent = "Please fill in all fields";
+            showMessage("Please fill in all fields");
             return;
         }
 
-        message.textContent = "Logging in...";
+        showMessage("Logging in...");
 
         try {
             const res = await fetch(`${API_BASE}/auth/login`, {
@@ -27,16 +41,15 @@ if (loginForm) {
             const response = await res.json();
 
             if (!res.ok) {
-                message.textContent = response.message || "Login failed";
+                showMessage(response.message || "Login failed");
                 return;
             }
 
-            // Works whether backend returns { token, user } OR { data: { token, user } }
             const token = response.token || (response.data && response.data.token);
             const user = response.user || (response.data && response.data.user);
 
             if (!token || !user) {
-                message.textContent = "Login worked but no token returned from backend";
+                showMessage("Login worked but no token returned from backend");
                 return;
             }
 
@@ -44,11 +57,11 @@ if (loginForm) {
             localStorage.setItem("loggedInUser", JSON.stringify(user));
             sessionStorage.setItem("loggedInUser", JSON.stringify(user));
 
-            message.textContent = "Login successful";
+            showMessage("Login successful");
             window.location.href = "dashboard.html";
 
         } catch (err) {
-            message.textContent = "Could not connect to backend. Is backend running on port 3000?";
+            showMessage("Could not connect to backend. Is backend running on port 3000?");
         }
     });
 }

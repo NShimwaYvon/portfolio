@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <title>login</title>
-        <link rel="stylesheet" href="login.css">
-    </head>
-    <body>
-        <header class="header">
-        <nav class="nav">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <header class="header">
+    <nav class="nav">
         <ul class="links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -17,25 +19,45 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
         <a href="signup.html" class="button">get in touch</a>
-       </nav>
-       </header>
-       <main class="container">
-            <h1>welcome back</h1>
-            <p>please login to continue to your account</p>
-            <form class="container-form">
-                <label for="email">email</label>
-                <input type="email" id="email" placeholder="enter your email  here" required>
-                <label for="password">password</label>
-                <input type="password" id="password" placeholder="........" required>
-                <p id="message"></p>
-                <button type="submit">log in</button>
-
-                
-
+    </nav>
+    </header>
+    <main class="content">
+        <div class="container-form">
+            <div class="div1">
+                <h1 class="h1title">Welcome Back</h1>
+                <p class="subp">Log In To Continue Your Journey.</p>
+                <p id="message" style="color:red; text-align:center; min-height:20px;"></p>
+            </div>
+            <form action="" id="loginform">
+                <div class="div2">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <span id="emailerror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <span id="passworderror" class="error"></span>
+                </div>
+                <div class="div2">
+                    <button type="submit" class="btnsubmit">Log In</button>
+                </div>
+                <div class="div2">
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </div>
             </form>
-            <p class="container-para">Don't have account  <a href="signup.html">signup</a></p>
 
-        </main>
-        <script src="login.js"></script>
-    </body>
+            <!-- CREATIVE REACH OUT BOX -->
+            <div class="reach-box">
+                <div class="reach-icon">💬</div>
+                <h3>Stuck? Let's talk.</h3>
+                <p>Can't log in? Forgot something? Send me a message and I'll help you fast.</p>
+                <a href="contact.html" class="reach-btn">Reach Out →</a>
+                <span class="reach-small">Usually replies within a day</span>
+            </div>
+
+        </div>
+    </main>
+    <script src="login.js"></script>
+</body>
 </html>

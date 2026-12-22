@@ -3,80 +3,26 @@
     padding: 0;
     margin: 0;
 }
-
 body {
-    font-family: Katibeh, serif;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #021131;
     color: #ffffff;
 }
-
-.header {
-    background-color: #152753;
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 80px;
-}
-
-.links {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    margin-left: 200px;
-    padding: 0;
-    gap: 80px;
-    flex: 1;
-}
-
-.links a {
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-}
-
-.links a:hover {
-    color: #3B82F6;
-    text-decoration: underline;
-}
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #274284;
-    color: white;
-    text-decoration: none;
-    border: 1px solid white;
-    width: 150px;
-    height: 50px;
-    border-radius: 10px;
-    font-size: 16px;
-    margin-right: 120px;
-}
-
-.button:hover {
-    background-color: #3B82F6;
-}
-
 .content {
     padding: 50px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
-
 .blogti1 {
-    font-size: 60px;
+    font-size: 50px;
     margin-bottom: 5px;
 }
-
 .blogti2 {
     color: #8da9e6;
     font-size: 20px;
     margin-bottom: 40px;
 }
-
-/* Search + message */
 #searchInput {
     width: 100%;
     max-width: 500px;
@@ -90,26 +36,20 @@ body {
     margin-bottom: 10px;
     outline: none;
 }
-
 #searchInput::placeholder {
     color: #8da9e6;
 }
-
 #blogmessage {
     color: #8da9e6;
     font-size: 16px;
     margin-top: 10px;
 }
-
-/* Blog posts container */
 .div2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
     margin-top: 30px;
 }
-
-/* Each blog card */
 .div21 {
     background-color: #24458b;
     border-radius: 10px;
@@ -120,19 +60,15 @@ body {
     display: flex;
     flex-direction: column;
 }
-
 .div21:hover {
     background-color: #2c509b;
 }
-
 .div212 {
     font-size: 16px;
     padding: 25px;
     display: flex;
     flex-direction: column;
 }
-
-/* FIX: Blog image fits inside card */
 .blog-image {
     width: 100%;
     height: 200px;
@@ -141,20 +77,17 @@ body {
     margin: -25px -25px 15px -25px;
     width: calc(100% + 50px);
 }
-
 .blogtitle2 {
     margin-bottom: 20px;
     text-align: left;
     font-size: 25px;
     color: white;
 }
-
 .div21 p {
     margin-bottom: 15px;
     font-size: 16px;
     color: #e0e8fa;
 }
-
 .blog-category {
     display: inline-block;
     background-color: #3B82F6;
@@ -166,13 +99,10 @@ body {
     margin-bottom: 12px !important;
     text-transform: capitalize;
 }
-
 .blog-meta {
     color: #8da9e6 !important;
     font-size: 14px !important;
 }
-
-/* Dashboard New Post button */
 .new-post-btn {
     display: inline-block;
     background-color: #274284;
@@ -185,50 +115,23 @@ body {
     cursor: pointer;
     margin-bottom: 25px;
 }
-
 .new-post-btn:hover {
     background-color: #3B82F6;
 }
-
-/* Small screens */
 @media screen and (max-width: 768px) {
-
-    .nav {
-        height: auto;
-        padding: 20px;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .links {
-        margin-left: 0;
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .button {
-        margin-right: 0;
-    }
-
     .content {
-        padding: 25px;
+        padding: 25px 20px;
     }
-
     .blogti1 {
-        font-size: 38px;
+        font-size: 32px;
     }
-
     .blogti2 {
         font-size: 17px;
     }
-
     .div2 {
         grid-template-columns: 1fr;
     }
-
     .blog-image {
         height: 180px;
     }
-
 }
