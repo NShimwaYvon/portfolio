@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3000/api";
+const API_BASE = "https://portfolio-backend-1-y168.onrender.com/api";
 const token = localStorage.getItem("token");
 const loggedInUser = JSON.parse(
   localStorage.getItem("loggedInUser") || sessionStorage.getItem("loggedInUser") || "null"

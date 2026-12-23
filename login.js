@@ -3,7 +3,7 @@ const message = document.getElementById("message");
 const emailError = document.getElementById("emailerror");
 const passwordError = document.getElementById("passworderror");
 
-const API_BASE = "http://localhost:3000/api";
+const API_BASE = "https://portfolio-backend-1-y168.onrender.com/api";
 
 function showMessage(text) {
     if (message) {
